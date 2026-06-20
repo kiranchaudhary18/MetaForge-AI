@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-border: #e4e4e7;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input-focus: #18181b;
+  
+  --brand-gradient-start: #ff6b4a;
+  --brand-gradient-end: #ff2a85;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #141416;
+  --card-border: #222227;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1aa;
+  --accent: #222227;
+  --accent-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --border: #222227;
+  --input-focus: #fafafa;
+  
+  --brand-gradient-start: #ff8a6f;
+  --brand-gradient-end: #ff529c;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input-focus: var(--input-focus);
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom Scrollbar for modern look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Code highlight classes */
+.code-tag {
+  color: #ff6b8b;
+}
+
+.code-attr {
+  color: #8be9fd;
+}
+
+.code-val {
+  color: #50fa7b;
+}

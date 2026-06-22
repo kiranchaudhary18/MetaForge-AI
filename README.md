@@ -1,31 +1,50 @@
 # MetaForge AI – Professional SEO Meta Tag Generator
 
-MetaForge AI is a production-quality, responsive web application designed for modern digital marketing and search engine optimization. Built using Next.js 15, React 19, TypeScript, and Tailwind CSS v4, it empowers developers and marketers to forge pristine SEO configurations, Open Graph meta tags, Twitter card specifications, robots.txt directives, sitemap.xml records, and JSON-LD structured schema in seconds.
-
-## 🚀 Key Features
-
-*   **Live SEO Diagnostic Health Score**: Calculates a real-time SEO health rating (0-100%) based on criteria like page title length (40-60 characters), meta description density (110-160 characters), url validation, keywords, and Open Graph attributes.
-*   **Visual SERP & Social Previews**: View in real time how your metadata renders on:
-    *   *Google* (Search Engine Results Page snippet)
-    *   *Facebook* (Interactive Feed card post with OG details)
-    *   *Twitter* (Summary and Large Image feed card previews)
-*   **Line-Numbered Custom Code Viewer**: A customized, responsive coding viewport with real-time syntax highlighting for HTML tags, attributes, string values, and JSON keys/values.
-*   **Interactive Controls**:
-    *   *Copy to Clipboard* for instant integration.
-    *   *Download File* functionality (e.g. `.html` for tags, `.txt` for robots, `.xml` for sitemaps, `.json` for schema).
-    *   *Confetti Particle Burst* on perfect score configurations.
-*   **Aesthetic Theme Toggling**: Responsive light/dark mode support with persistent local storage caching and zero-flash hydration.
-*   **Vercel-Optimized Production Build**: Clean, type-safe Next.js App Router codebase, fully ready for the Vercel free tier with standard dependency sets.
+MetaForge AI is a premium, production-ready SaaS web application built with a modern design language inspired by Digital Heroes, Vercel, Linear, and Stripe. The project uses Next.js 15, React 19, TypeScript, next-themes, and Tailwind CSS v4 to provide a visually stunning, highly interactive SEO tag workspace with class-based light/dark theme toggles.
 
 ---
 
-## 🛠️ Technology Stack
+## 🎨 Design Language & Color Palette
 
-*   **Framework**: Next.js 15 (App Router, static compilation ready)
-*   **Core**: React 19, TypeScript (Strict, no `any` types)
-*   **Styling**: Tailwind CSS v4 (Sleek dark mode variables, glassmorphic panels)
-*   **Icons**: Lucide React
-*   **Effects**: Canvas-Confetti
+The interface features large typography, expansive whitespace, smooth rounded cards, and elegant drop shadows:
+*   **Background (Light Mode)**: `#F6F3ED` (Warm beige)
+*   **Background (Dark Mode)**: `#141311` (Warm charcoal black)
+*   **Primary Accent**: `#6D8B74` (Sage green) / `#8CA793` (Sage for dark mode contrast)
+*   **Text Color**: `#111827` (Charcoal dark) / `#F5F2EC` (Warm cream)
+*   **Card Color**: `#FFFFFF` (White) / `#1D1B18` (Dark card)
+*   **Typography**: Geist Sans & Geist Mono
+
+---
+
+## 🚀 Key Features
+
+*   **Sticky Glassmorphic Navbar**: Scroll links to Features, Generators, Tools, and FAQ anchors.
+*   **SEO Diagnostic Health Score**: Real-time analyzer (0-100%) tracking page title constraints (40-60 characters), meta description constraints (110-160 characters), URLs correctness, keywords, and Open Graph attributes. High scores trigger confetti particle bursts!
+*   **Live Preview Mockups**: Interactive rendering views representing how your data displays inside:
+    *   *Google Search Engine Results Pages (SERP)*
+    *   *Facebook Feed Post* (including custom OG images)
+    *   *Twitter Feed Card* (Summary and Large Image cards)
+*   **Custom Syntax Highlight Code Panel**: Line-numbered syntax highlight views formatting HTML tags, attributes, string values, JSON structures, and robots.txt directives.
+*   **Copy & Download Actions**: Download output files directly (`.html` for tags, `.txt` for robots, `.xml` for sitemap, `.json` for schema) or copy to the clipboard in one click.
+*   **Structured Tools Grid**: A cards grid enabling pre-fill commands and jumping between generators.
+*   **Interactive Accordion FAQ**: Accordion component resolving essential questions about SEO crawlers and XML sitemaps.
+
+---
+
+## 🛠️ Technology Stack & Dependencies
+
+```json
+"dependencies": {
+  "canvas-confetti": "^1.9.4",
+  "clsx": "^2.1.1",
+  "lucide-react": "^1.21.0",
+  "next": "15.5.19",
+  "next-themes": "^0.4.6",
+  "react": "19.1.0",
+  "react-dom": "19.1.0",
+  "tailwind-merge": "^3.6.0"
+}
+```
 
 ---
 
@@ -33,68 +52,64 @@ MetaForge AI is a production-quality, responsive web application designed for mo
 
 ```text
 MetaForge AI/
-├── public/                 # Static asset public directory
+├── public/                 # Static asset public files
 ├── src/
 │   ├── app/
 │   │   ├── favicon.ico     # Web browser tab icon
-│   │   ├── globals.css     # Tailwind v4 imports and theme variables
-│   │   ├── layout.tsx      # Application layout, SEO head metadata, theme initializer
-│   │   └── page.tsx        # Server entry page importing client app
+│   │   ├── globals.css     # Tailwind v4 imports, scrollbar settings, theme variables
+│   │   ├── layout.tsx      # RootLayout configuring theme provider & fonts
+│   │   └── page.tsx        # Entry Home page importing core component
 │   ├── components/
-│   │   └── metaforge-app.tsx # Core Client component (Form, Previews, Code rendering)
+│   │   ├── metaforge-app.tsx # Core Client component (Form, Previews, Code rendering, FAQ)
+│   │   └── theme-provider.tsx # Client Theme Provider (next-themes wrapper)
 │   └── lib/
-│       └── utils.ts        # Styling utility helpers (clsx/tailwind-merge wrapper)
-├── eslint.config.mjs       # ESLint rules configuration
-├── next-env.d.ts           # Next.js type declarations
-├── next.config.ts          # Next.js compiler settings
+│       └── utils.ts        # Styling utility helper (clsx/tailwind-merge wrapper)
 ├── package.json            # Scripts and packages manifest
-├── tsconfig.json           # Compiler rules for TypeScript
-└── README.md               # User manual
+├── tsconfig.json           # TypeScript configuration
+└── README.md               # User guide documentation
 ```
 
 ---
 
 ## 💻 Installation & Local Development
 
-### 1. Prerequisite
-Ensure you have [Node.js](https://nodejs.org/) installed (Node 18.x or 20.x+ recommended) along with `npm` (packaged by default).
+### 1. Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed (Node 18.x or 20.x+ recommended) and `npm`.
 
-### 2. Setup Project Dependencies
-Clone this repository (or open the root directory) and run the installer:
+### 2. Install Project Dependencies
+In the root directory, run:
 ```bash
 npm install
 ```
 
 ### 3. Launch Development Server
-Start the local development server:
 ```bash
 npm run dev
 ```
-Open your browser and navigate to [http://localhost:3000](http://localhost:3000) to view the application in action.
+Open [http://localhost:3000](http://localhost:3000) in your web browser.
 
 ### 4. Build Production Bundle
-To compile and check for type safety, run:
+To compile and test static builds, run:
 ```bash
 npm run build
 ```
-The output will render as a static, optimized distribution bundle in the `.next` directory.
 
 ---
 
 ## 🌐 Deployment to Vercel
 
-This application is ready for Vercel deployment with zero additional configurations. 
+This project compiles static components out of the box and is ready for Vercel deployment:
 
-1. Push the repository to GitHub, GitLab, or Bitbucket.
+1. Push files to a repository on GitHub, GitLab, or Bitbucket.
 2. Sign in to your [Vercel Dashboard](https://vercel.com).
 3. Import the project using `metaforge-ai` repo settings.
 4. Keep the framework preset as **Next.js**.
-5. Click **Deploy**. Vercel will automatically build the site and deploy it onto the free tier global edge network.
+5. Click **Deploy**. Vercel will automatically build the site and deploy it onto the edge network.
 
 ---
 
 ## 👤 Credits
 
 *   **Author**: Kiran Dekaliya
-*   **Email**: [kiran@digitalheroesco.com](mailto:kiran@digitalheroesco.com)
+*   **Email**: [kiran.chaudhary.cg@gmail.com](mailto:kiran.chaudhary.cg@gmail.com)
 *   **Project Sponsor**: Built for Digital Heroes ([https://digitalheroesco.com](https://digitalheroesco.com))

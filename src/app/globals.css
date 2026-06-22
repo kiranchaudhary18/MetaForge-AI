@@ -1,39 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-border: #e4e4e7;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --primary: #18181b;
-  --primary-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input-focus: #18181b;
+  --background: #F6F3ED;
+  --foreground: #111827;
+  --card: #FFFFFF;
+  --card-border: #E6E2D8;
+  --muted: #EAE6DF;
+  --muted-foreground: #6B7280;
   
-  --brand-gradient-start: #ff6b4a;
-  --brand-gradient-end: #ff2a85;
+  --primary: #6D8B74;
+  --primary-foreground: #FFFFFF;
+  
+  --accent: #EFECE6;
+  --accent-foreground: #111827;
+  --border: #E5E1D7;
+  --input-focus: #6D8B74;
+  
+  --brand-gradient-start: #6D8B74;
+  --brand-gradient-end: #5A7360;
+  
+  --radius: 1rem;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #141416;
-  --card-border: #222227;
-  --muted: #1c1c1f;
-  --muted-foreground: #a1a1aa;
-  --accent: #222227;
-  --accent-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #18181b;
-  --border: #222227;
-  --input-focus: #fafafa;
+  --background: #141311;
+  --foreground: #F5F2EC;
+  --card: #1D1B18;
+  --card-border: #2C2924;
+  --muted: #24221F;
+  --muted-foreground: #9CA3AF;
   
-  --brand-gradient-start: #ff8a6f;
-  --brand-gradient-end: #ff529c;
+  --primary: #8CA793;
+  --primary-foreground: #141311;
+  
+  --accent: #24221F;
+  --accent-foreground: #F5F2EC;
+  --border: #2C2924;
+  --input-focus: #8CA793;
+  
+  --brand-gradient-start: #8CA793;
+  --brand-gradient-end: #6D8B74;
 }
 
 @theme {
@@ -43,12 +49,16 @@
   --color-card-border: var(--card-border);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input-focus: var(--input-focus);
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 }
 
 @variant dark (&:where(.dark, .dark *));
@@ -56,7 +66,7 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -78,16 +88,15 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted-foreground);
 }
-
-/* Code highlight classes */
-.code-tag {
-  color: #ff6b8b;
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-.code-attr {
-  color: #8be9fd;
-}
-
-.code-val {
-  color: #50fa7b;
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
